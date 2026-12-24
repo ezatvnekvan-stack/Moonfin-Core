@@ -68,10 +68,12 @@ end
 # development, otherwise the pinned remote revision is used. That's a
 # revision of the fork, which carries client certificate support, a frame
 # timing fix and the Dolby Vision FEL curve fold that upstream doesn't ship.
+# Our fork of that fork adds a Swift 6.3 type-checker fix so the build also
+# works with Xcode 26 on GitHub's macos-26 runners.
 # An engine bump is a deliberate change rather than
 # something a resolve should pick up on its own.
-aether_remote_url = 'https://github.com/RadicalMuffinMan/AetherEngine'
-aether_revision = '22179bb90bb688c704a1a4c72c2eadb893779785'
+aether_remote_url = 'https://github.com/ezatvnekvan-stack/AetherEngine'
+aether_revision = 'e5856650e33bec3719200be420e168795e52f9f4'
 aether_local_path = File.expand_path(File.join(project_dir, '..', '..', 'AetherEngine'))
 use_local_aether = ENV['AETHER_LOCAL'] == '1'
 

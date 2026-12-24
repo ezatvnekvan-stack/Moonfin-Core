@@ -1031,10 +1031,10 @@
 		};
 		28D9549FFBD2C43236F78996 /* XCRemoteSwiftPackageReference "AetherEngine" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/RadicalMuffinMan/AetherEngine";
+			repositoryURL = "https://github.com/ezatvnekvan-stack/AetherEngine";
 			requirement = {
 				kind = revision;
-				revision = 22179bb90bb688c704a1a4c72c2eadb893779785;
+				revision = e5856650e33bec3719200be420e168795e52f9f4;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

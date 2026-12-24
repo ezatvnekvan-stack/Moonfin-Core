@@ -33,6 +33,10 @@ jobs:
     # leave jobs queued for 15 minutes and cancel them without ever starting.
     runs-on: macos-26
     timeout-minutes: 75
+    env:
+      # The IPA is left unsigned for ATVLoadly to sign; skip the TUI warning
+      # about a missing Apple Distribution certificate for the embedded engine.
+      TVOS_ENGINE_SKIP_SIGNING: '1'
     steps:
       - uses: actions/checkout@v5
 
@@ -56,6 +60,9 @@ jobs:
         run: |
           echo "$HOME/flutter-tvos/bin" >> "$GITHUB_PATH"
           "$HOME/flutter-tvos/bin/flutter-tvos" precache
+
+      - name: Enable Dart data assets
+        run: flutter-tvos config --enable-dart-data-assets
 
       - name: Resolve dependencies
         run: flutter-tvos pub get
