@@ -29,9 +29,23 @@ env:
 
 jobs:
   tvos:
-    # macos-26 is the larger, older runner pool. The newer xcode-27 pool can
-    # leave jobs queued for 15 minutes and cancel them without ever starting.
-    runs-on: macos-26
+    name: tvOS (${{ matrix.name }})
+    # Try several macOS pools at once: GitHub's macOS capacity is scarce and
+    # a job that waits 15 minutes without a runner is cancelled before it starts.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macos-26-arm64
+            runner: macos-26
+            xcode: /Applications/Xcode_26.6.app
+          - name: macos-26-intel
+            runner: macos-26-intel
+            xcode: /Applications/Xcode_26.6.app
+          - name: macos-15-arm64
+            runner: macos-15
+            xcode: /Applications/Xcode_26.3.app
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 75
     env:
       # The IPA is left unsigned for ATVLoadly to sign; skip the TUI warning
@@ -40,15 +54,15 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Select Xcode 26.6
-        run: sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
+      - name: Select Xcode
+        run: sudo xcode-select -s "${{ matrix.xcode }}/Contents/Developer"
 
       - name: Cache flutter-tvos toolchain
         id: cache-fluttertvos
         uses: actions/cache@v5
         with:
           path: ~/flutter-tvos
-          key: flutter-tvos-${{ env.FLUTTER_TVOS_REF }}-${{ runner.os }}-arm64
+          key: flutter-tvos-${{ env.FLUTTER_TVOS_REF }}-${{ matrix.name }}
 
       - name: Install flutter-tvos
         if: steps.cache-fluttertvos.outputs.cache-hit != 'true'
@@ -139,7 +153,7 @@ jobs:
 
       - uses: actions/upload-artifact@v6
         with:
-          name: tvos-dev-ipa
+          name: tvos-dev-ipa-${{ matrix.name }}
           path: ${{ env.IPA_NAME }}
           if-no-files-found: error
           retention-days: 14
