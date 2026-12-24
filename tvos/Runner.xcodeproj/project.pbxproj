@@ -1034,7 +1034,7 @@
 			repositoryURL = "https://github.com/ezatvnekvan-stack/AetherEngine";
 			requirement = {
 				kind = revision;
-				revision = ae085953525540450851de30180d729705371729;
+				revision = f747d5371b9f93c9a8b3456f47a54470919bb5b8;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
