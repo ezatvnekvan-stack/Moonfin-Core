@@ -39,12 +39,16 @@ jobs:
           - name: macos-26-arm64
             runner: macos-26
             xcode: /Applications/Xcode_26.6.app
-          - name: macos-26-intel
-            runner: macos-26-intel
+          - name: macos-latest-arm64
+            runner: macos-latest
             xcode: /Applications/Xcode_26.6.app
           - name: macos-15-arm64
             runner: macos-15
             xcode: /Applications/Xcode_26.3.app
+          - name: xcode-27-arm64
+            runner: xcode-27
+            xcode: /Applications/Xcode_27.2.app
+            install_tvos_platform: true
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 75
     env:
@@ -56,6 +60,20 @@ jobs:
 
       - name: Select Xcode
         run: sudo xcode-select -s "${{ matrix.xcode }}/Contents/Developer"
+
+      - name: Install tvOS platform (xcode-27)
+        if: matrix.install_tvos_platform
+        run: |
+          sudo xcodebuild -runFirstLaunch || true
+          for i in 1 2 3 4 5 6; do
+            if xcodebuild -downloadPlatform tvOS; then
+              exit 0
+            fi
+            echo "downloadPlatform attempt $i failed, retrying in 25s"
+            sleep 25
+          done
+          echo "::error::tvOS platform install failed after 6 attempts"
+          exit 1
 
       - name: Cache flutter-tvos toolchain
         id: cache-fluttertvos
